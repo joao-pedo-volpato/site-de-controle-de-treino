@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+  margin: 0;
+  padding: 20px;
+}
+
+.barra-cadastro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 18px;
+}
+
+.barra-cadastro input,
+.barra-cadastro select,
+.barra-cadastro button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.92rem;
+}
+
+#btnAdicionar {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  cursor: pointer;
+}
+
+#btnLimpar {
+  background: #fff;
+  color: #b91c1c;
+  border-color: #fecaca;
+  cursor: pointer;
+}
+
+/* Grade */
+.grade-semanal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Card base */
+.card-dia {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--cor-dia, #64748b);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Identidade leve por dia */
+.card-dia[data-dia="Segunda-feira"] {
+  --cor-dia: #2563eb;
+}
+
+.card-dia[data-dia="Terça-feira"] {
+  --cor-dia: #0d9488;
+}
+
+.card-dia[data-dia="Quarta-feira"] {
+  --cor-dia: #7c3aed;
+}
+
+.card-dia[data-dia="Quinta-feira"] {
+  --cor-dia: #d97706;
+}
+
+.card-dia[data-dia="Sexta-feira"] {
+  --cor-dia: #db2777;
+}
+
+.card-dia[data-dia="Sábado"] {
+  --cor-dia: #4f46e5;
+}
+
+.card-dia[data-dia="Domingo"] {
+  --cor-dia: #475569;
+}
+
+/* Destaque para o dia de hoje (quando você adicionar a classe .dia-hoje no JS) */
+.card-dia.dia-hoje {
+  background: #f8fbff;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+}
+
+/* Dia 100% concluído */
+.card-dia.dia-concluido {
+  border-top-color: #16a34a;
+  background: #f7fcf9;
+}
+
+.card-dia-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.card-dia-topo h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--cor-dia, #1f2937);
+}
+
+.contador-dia {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.card-dia.dia-concluido .contador-dia {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Lista de treinos */
+.card-dia ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-treino {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check-concluido {
+  accent-color: #16a34a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nome-treino {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.badge-horario {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #e0e7ff;
+  color: #3730a3;
+  white-space: nowrap;
+}
+
+.badge-horario.sem-horario {
+  background: #e2e8f0;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.item-treino.concluido {
+  opacity: 0.65;
+  background: #f1f5f9;
+}
+
+.item-treino.concluido .nome-treino {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+/* Ações compactas na mesma linha */
+.acoes-treino {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.acoes-treino button {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.acoes-treino button:hover {
+  background: #f1f5f9;
+}
